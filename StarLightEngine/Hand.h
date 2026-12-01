@@ -33,7 +33,6 @@ public:
 	void UpdateFinger();
 
 	void DrawHand();
-	void DrawCable();
 
 };
 

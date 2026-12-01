@@ -178,8 +178,8 @@ void Hand::UpdateCableShooting()
     if (pendingCableIndex == -1) {
         if (!IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) return;
         Cable cable;
-        cable.endSocket = GetHitSocketName();
-        if (cable.endSocket.empty()) return;
+        cable.startSocket = GetHitSocketName();
+        if (cable.startSocket.empty()) return;
         cable.state = CableState::FirstEndpointAttached;
 
         GameShared::cables.push_back(cable);
@@ -187,18 +187,29 @@ void Hand::UpdateCableShooting()
     }
     //Attach the Second Endpoint
     else {
-        if (!IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) return;
+
         Cable* cable = &GameShared::cables.at(pendingCableIndex);
+        float distance = Vector3Distance(Shared::boxTriggers[cable->startSocket].pos, Shared::playerRay.position);
+        if (cable->state == CableState::FirstEndpointAttached && distance >= Cable::CABLE_LENGTH) {
+            cable->startSocket = "";
+            cable->state = CableState::None;
+            pendingCableIndex = -1;
+            return;
+        }
+
+        if (!IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) return;
 
         //The Second edpoint can't be the First endpoint.
         std::string socket = GetHitSocketName();
-        if (socket.empty() || socket == cable->endSocket) return;
+        if (socket.empty() || socket == cable->startSocket) return;
 
-        cable->startSocket = socket;
+        cable->endSocket = socket;
 
         cable->state = CableState::Connected;
         pendingCableIndex = -1;
     }
+
+   
 
 }
 
@@ -252,17 +263,4 @@ void Hand::DrawHand()
     DrawTextureEx(Shared::textures[textureName], { width, posY }, rotation, 1.5, WHITE);
 }
 
-void Hand::DrawCable()
-{
-    for (const auto& cable : GameShared::cables)
-    {
-        auto start = Shared::boxTriggers[cable.startSocket].pos;
-        auto end = Shared::boxTriggers[cable.endSocket].pos;
 
-        if (cable.state == CableState::Connected)
-            DrawCylinderEx(start, end, 0.05f, 0.05f, 8, RED);
-        else if(cable.state == CableState::FirstEndpointAttached)
-            DrawCylinderEx(Vector3Subtract(Shared::playerRay.position, {0,2,0}), end, 0.05f, 0.05f, 2, RED);
-        
-    }
-}

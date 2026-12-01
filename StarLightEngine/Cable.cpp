@@ -1,6 +1,8 @@
 #include "Cable.h"
 #include "GameShared.h"
 
+const float Cable::CABLE_LENGTH = 600.f;
+
 bool Cable::Connected(std::string firstSocket, std::string secondSocket)
 {
 	for(const auto& cable : GameShared::cables)
@@ -27,5 +29,23 @@ void Cable::OpenDoor(int doorId)
 		//If the wall is a door and it is closed then open it.
 		wall->isOpen = true;
 
+	}
+}
+void Cable::DrawCable()
+{
+	for (auto& cable : GameShared::cables)
+	{
+		Vector3 start = Shared::boxTriggers[cable.startSocket].pos;
+		Vector3 end;
+
+		if (cable.state == CableState::Connected)
+			end = Shared::boxTriggers[cable.endSocket].pos;
+		else if (cable.state == CableState::FirstEndpointAttached)
+			end = Vector3Subtract(Shared::playerRay.position, { 0, 2, 0 });
+		else
+			continue;
+
+		GameShared::UpdateBends(start, end, cable.bends);
+		GameShared::DrawBezier(start, end, cable.bends);
 	}
 }
