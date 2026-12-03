@@ -19,13 +19,18 @@ void Game::DrawReal()
 
 }
 
+void Game::DrawEditor()
+{
+	//Draw the tile editor Additions
+}
+
 void Game::DrawUi()
 {
 	//Draw the game UI elements, such as health bars, score, etc.
 	GameShared::hand.DrawHand();
 }
 
-void Game::Update()
+void Game::UpdateReal()
 {
 	//Update the game state, handle input, update entities.
 
@@ -39,4 +44,9 @@ void Game::Update()
 		if(cable.Connected("socket_1", "socket_2")) cable.OpenDoor(103);
 	}
 
+}
+
+void Game::UpdateEditor()
+{
+	//Update the Tile editor Additions
 }

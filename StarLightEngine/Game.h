@@ -4,7 +4,9 @@ namespace Game
 {
 	void Start();
 	void DrawReal();
+	void DrawEditor();
 	void DrawUi();
-	void Update();
+	void UpdateReal();
+	void UpdateEditor();
 };
 

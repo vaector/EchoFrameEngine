@@ -21,6 +21,7 @@ void Engine::UpdateEditor()
 
 	//Update Editor
 	tileEditor.UpdateEditor();
+	Game::UpdateEditor();
 }
 
 void Engine::UpdateReal(Camera3D* cam)
@@ -28,7 +29,7 @@ void Engine::UpdateReal(Camera3D* cam)
 	//Update Real Editor and Game
 	realEditor.Update(cam);
 	if(cam == &Shared::player.cam)
-		Game::Update();
+		Game::UpdateReal();
 }
 
 void Engine::DrawReal()
@@ -43,6 +44,7 @@ void Engine::DrawEditor()
 {
 	//Draw Engine Entities
 	tileEditor.Draw();
+	Game::DrawEditor();
 }
 
 void Engine::DrawGUI()
