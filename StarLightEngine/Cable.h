@@ -27,11 +27,12 @@ public:
 
 	std::vector<CableBend> bends;// clear() this whenever the cable is reset/cancelled
 
-	static const float CABLE_LENGTH;
+	static const float MAX_CABLE_LENGTH;
 
 	static bool Connected(std::string firstSocket, std::string secondSocket);
 	static void OpenDoor(int doorId);
 	static void DrawCable();
+	static float GetCableLength(Vector3 start, Vector3 end, const std::vector<CableBend>& bends);
 
 };
 

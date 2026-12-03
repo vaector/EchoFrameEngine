@@ -189,8 +189,8 @@ void Hand::UpdateCableShooting()
     else {
 
         Cable* cable = &GameShared::cables.at(pendingCableIndex);
-        float distance = Vector3Distance(Shared::boxTriggers[cable->startSocket].pos, Shared::playerRay.position);
-        if (cable->state == CableState::FirstEndpointAttached && distance >= Cable::CABLE_LENGTH) {
+        float distance = Cable::GetCableLength(Shared::boxTriggers[cable->startSocket].pos, Shared::playerRay.position, cable->bends);
+        if (cable->state == CableState::FirstEndpointAttached && distance >= Cable::MAX_CABLE_LENGTH) {
             cable->startSocket = "";
             cable->state = CableState::None;
             pendingCableIndex = -1;

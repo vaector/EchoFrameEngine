@@ -1,7 +1,7 @@
 #include "Cable.h"
 #include "GameShared.h"
 
-const float Cable::CABLE_LENGTH = 600.f;
+const float Cable::MAX_CABLE_LENGTH = 600.f;
 
 bool Cable::Connected(std::string firstSocket, std::string secondSocket)
 {
@@ -48,4 +48,17 @@ void Cable::DrawCable()
 		GameShared::UpdateBends(start, end, cable.bends);
 		GameShared::DrawBezier(start, end, cable.bends);
 	}
+}
+
+float Cable::GetCableLength(Vector3 start, Vector3 end, const std::vector<CableBend>& bends)
+{
+	float length = 0.0f;
+	Vector3 prev = start;
+
+	for (const auto& b : bends)
+	{
+		length += Vector3Distance(prev, b.pos);
+		prev = b.pos;
+	}
+	return length + Vector3Distance(prev, end);
 }
