@@ -154,6 +154,7 @@
     <ClCompile Include="RealEditor.cpp" />
     <ClCompile Include="SaveSystem.cpp" />
     <ClCompile Include="Shared.cpp" />
+    <ClCompile Include="Socket.cpp" />
     <ClCompile Include="TileEditor.cpp" />
     <ClCompile Include="Track.cpp" />
     <ClCompile Include="Trigger.cpp" />
@@ -196,6 +197,7 @@
     <ClInclude Include="resource.h" />
     <ClInclude Include="SaveSystem.h" />
     <ClInclude Include="Shared.h" />
+    <ClInclude Include="Socket.h" />
     <ClInclude Include="TileEditor.h" />
     <ClInclude Include="Track.h" />
     <ClInclude Include="Trigger.h" />

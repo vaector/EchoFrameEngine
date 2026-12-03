@@ -62,3 +62,4 @@ float Cable::GetCableLength(Vector3 start, Vector3 end, const std::vector<CableB
 	}
 	return length + Vector3Distance(prev, end);
 }
+

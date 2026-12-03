@@ -1,9 +1,8 @@
 #include "Game.h"
-#include "Shared.h"
 #include "GameShared.h"
 #include <string>
 #include  <iostream>
-
+#include "Socket.h"
 
 void Game::Start()
 {
@@ -22,12 +21,17 @@ void Game::DrawReal()
 void Game::DrawEditor()
 {
 	//Draw the tile editor Additions
+
+	//Sockets
+	Socket::DrawSockets();
+	
 }
 
 void Game::DrawUi()
 {
 	//Draw the game UI elements, such as health bars, score, etc.
 	GameShared::hand.DrawHand();
+
 }
 
 void Game::UpdateReal()
@@ -39,9 +43,8 @@ void Game::UpdateReal()
 
 	for(auto& cable: GameShared::cables)
 	{
-
 		//Open the door with ID 103 when the cable is connected between socket_1 and socket_2
-		if(cable.Connected("socket_1", "socket_2")) cable.OpenDoor(103);
+		if(cable.Connected("socket_1", "socket_2") && cable.Connected("socket_3", "socket_4")) cable.OpenDoor(103);
 	}
 
 }
@@ -49,4 +52,6 @@ void Game::UpdateReal()
 void Game::UpdateEditor()
 {
 	//Update the Tile editor Additions
+
+
 }

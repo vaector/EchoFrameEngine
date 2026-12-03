@@ -34,5 +34,6 @@ public:
 	static void DrawCable();
 	static float GetCableLength(Vector3 start, Vector3 end, const std::vector<CableBend>& bends);
 
+
 };
 

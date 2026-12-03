@@ -3,30 +3,7 @@
 #include  "GameShared.h"
 #include <iostream>
 #include "Cable.h"
-
-std::string Hand::GetHitSocketName()
-{
-    for (auto& [name, trigger] : Shared::boxTriggers)
-    {
-        if (name.find("socket") != std::string::npos &&
-            !IsSocketUsed(name) &&
-            trigger.IsRayHit(Shared::playerRay))
-            return name;
-    }
-
-    return "";
-}
-
-bool Hand::IsSocketUsed(const std::string& socketName)
-{
-    for (const auto& cable : GameShared::cables)
-    {
-        if (cable.startSocket == socketName || cable.endSocket == socketName)
-            return true;
-    }
-
-    return false;
-}
+#include  "Socket.h"
 
 void Hand::CreateHand(std::string name)
 {
@@ -178,7 +155,7 @@ void Hand::UpdateCableShooting()
     if (pendingCableIndex == -1) {
         if (!IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) return;
         Cable cable;
-        cable.startSocket = GetHitSocketName();
+        cable.startSocket = Socket::GetHitSocketName();
         if (cable.startSocket.empty()) return;
         cable.state = CableState::FirstEndpointAttached;
 
@@ -200,7 +177,7 @@ void Hand::UpdateCableShooting()
         if (!IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) return;
 
         //The Second edpoint can't be the First endpoint.
-        std::string socket = GetHitSocketName();
+        std::string socket = Socket::GetHitSocketName();
         if (socket.empty() || socket == cable->startSocket) return;
 
         cable->endSocket = socket;

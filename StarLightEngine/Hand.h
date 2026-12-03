@@ -18,10 +18,6 @@ private:
 
 	int pendingCableIndex = -1;
 
-	//Helpers
-	std::string GetHitSocketName();
-	bool IsSocketUsed(const std::string& socketName);
-
 public:
 
 	void CreateHand(std::string name);
@@ -29,7 +25,6 @@ public:
 	void UpdateHand();
 	void UpdateNailShooting();
 	void UpdateCableShooting();
-
 	void UpdateFinger();
 
 	void DrawHand();
