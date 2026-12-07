@@ -48,10 +48,8 @@ int main() {
 
     ImguiWindow imgui;
     
-
-    bool freeCamMode = true;
-
     bool running = true;
+
     while (running)
     {
         //Close window upon pressing the Window "Red X" Button.
@@ -59,22 +57,24 @@ int main() {
             running = false;
 
 		//Press F to switch between Editor Mode and Real Mode
-        if (IsKeyPressed(KEY_F) && Shared::editorMode && !Shared::popupOpen && !ImGui::GetIO().WantCaptureKeyboard){
-            Shared::editorMode = false;//RealEditor
-            Shared::setPlayerPos = true;
-            DisableCursor();
-        }
-        else if (IsKeyPressed(KEY_F) && !Shared::editorMode && !Shared::popupOpen && !ImGui::GetIO().WantCaptureKeyboard) {
-            Shared::editorMode = true;
-
-            ImGuiIO& io = ImGui::GetIO();
-            io.ConfigFlags &= ~ImGuiConfigFlags_NoMouse;
-            EnableCursor();
+        if (IsKeyPressed(KEY_F) && Shared::freeCamMode && !Shared::popupOpen && !ImGui::GetIO().WantCaptureKeyboard){
+            
+            Shared::editorMode = !Shared::editorMode;
+            if (!Shared::editorMode) {
+                //RealEditor
+                Shared::setPlayerPos = true;
+                DisableCursor();
+            }
+            else {
+                ImGuiIO& io = ImGui::GetIO();
+                io.ConfigFlags &= ~ImGuiConfigFlags_NoMouse;
+                EnableCursor();
+            }
         }
 
         //Press P to switch from freecam to playerCam in real Editor Mode
         if(IsKeyPressed(KEY_P) && !Shared::editorMode && !Shared::popupOpen){
-            freeCamMode = !freeCamMode;
+            Shared::freeCamMode = !Shared::freeCamMode;
             DisableCursor();
         }
 
@@ -82,7 +82,7 @@ int main() {
         if (Shared::editorMode)//TileEditor Updates
             engine.UpdateEditor();
         else if (!Shared::editorMode) {//Real Editor Updates
-            if(freeCamMode)
+            if(Shared::freeCamMode)
                 engine.UpdateReal(&Shared::free.cam);
             else {
                 engine.UpdateReal(&Shared::player.cam);
@@ -93,6 +93,8 @@ int main() {
         //----Draw------
         BeginDrawing();
         ClearBackground(BLACK);
+
+        Camera3D* cam = Shared::freeCamMode ? &Shared::free.cam : &Shared::player.cam;
 
         if (Shared::editorMode) {
             
@@ -109,27 +111,28 @@ int main() {
             rlSetClipPlanes(0.01, 10000.0);
 
             //Real(3d Stuff)
-            if(freeCamMode)
-                BeginMode3D(Shared::free.cam);
-            else
-                BeginMode3D(Shared::player.cam);
-
-            engine.DrawReal();
+			
+            BeginMode3D(*cam);
+                
+            engine.DrawReal(cam);
 
             EndMode3D();
+        }
 
-            //GUI FOR 3D
-               
-            DrawCircle(GetScreenWidth()/2, GetScreenHeight()/2, 1, WHITE); //Crosshair
+        //GUI FOR 3D
+        if (cam == &Shared::player.cam) {
+            engine.DrawGUI();
             Game::DrawUi();
         }
 
-        engine.DrawGUI();
 
         //Imgui
         rlImGuiBegin();
-        imgui.UpdateImguiEditor();
-        imgui.UpdateImguiExitPopup(running);
+        if (cam == &Shared::free.cam) {
+            imgui.UpdateImguiEditor();
+            imgui.UpdateImguiExitPopup(running);
+            Game::UpdateImgui();
+        }
 
         rlImGuiEnd();
 

@@ -21,7 +21,7 @@ public:
 	~Engine();
 	void UpdateEditor();
 	void UpdateReal(Camera3D* cam);
-	void DrawReal();
+	void DrawReal(Camera3D* cam);
 	void DrawEditor();
 	void DrawGUI();
 

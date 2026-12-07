@@ -4,7 +4,8 @@
 std::string tile1 = "tile1";//Default texture name
 
 namespace Shared {
-	bool editorMode = true;//EditorMode = 2D Tile Map Editor
+	bool editorMode = true;
+	bool freeCamMode = true;
 	float worldScale = 5.0f;
 	Vector2 worldPivot = { 1024, 1024 };
 
