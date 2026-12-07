@@ -3,10 +3,13 @@
 namespace Game
 {
 	void Start();
-	void DrawReal();
+	void DrawRealPlayer();
+	void DrawRealFree();
 	void DrawEditor();
 	void DrawUi();
-	void UpdateReal();
+	void UpdateRealPlayer();
+	void UpdateRealFree();
 	void UpdateEditor();
+	void UpdateImgui();
 };
 

@@ -13,7 +13,7 @@ void Game::Start()
 	
 }
 
-void Game::DrawReal()
+void Game::DrawRealPlayer()
 {
 	//Draw the game scene, render all the entities and UI elements.
 	Cable::DrawCable();
@@ -26,6 +26,11 @@ void Game::DrawReal()
 
 	//Draw Enemy Spawners
 	EnemySpawner::DrawSpawners();
+}
+
+void Game::DrawRealFree()
+{
+	//Draw the game scene, render all the entities and UI elements for free camera mode.
 }
 
 void Game::DrawEditor()
@@ -44,8 +49,9 @@ void Game::DrawUi()
 
 }
 
-void Game::UpdateReal()
+void Game::UpdateRealPlayer()
 {
+<<<<<<< HEAD
 	//Update the game state, handle input, update entities.
 
 	GameShared::hand.UpdateHand();
@@ -67,6 +73,14 @@ void Game::UpdateReal()
 	if (IsKeyPressed(KEY_G)) {
 		GameShared::enemies.push_back(new Dregs(GameShared::enemySpawners[0]->position));
 	}
+=======
+	//update the game state, handle input, update entities for player-controlled camera mode.
+}
+
+void Game::UpdateRealFree()
+{
+	//Update the game state, handle input, update entities for free camera mode.
+>>>>>>> origin
 }
 
 void Game::UpdateEditor()
@@ -74,4 +88,9 @@ void Game::UpdateEditor()
 	//Update the Tile editor Additions
 
 
+}
+
+void Game::UpdateImgui()
+{
+	//Update the ImGui interface, handle ImGui events and interactions.
 }

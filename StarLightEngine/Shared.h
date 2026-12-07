@@ -13,7 +13,8 @@
 #include "BoxTrigger.h"
 
 namespace Shared {
-	extern bool editorMode;
+	extern bool editorMode;//EditorMode = 2D Tile Map Editor
+	extern bool freeCamMode;//FreeCamMode = free cam in 3D Editor
 	extern float worldScale;
 	extern Vector2 worldPivot;
 
