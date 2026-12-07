@@ -141,6 +141,7 @@
     <ClCompile Include="Engine.cpp" />
     <ClCompile Include="Entity.cpp" />
     <ClCompile Include="Game.cpp" />
+    <ClCompile Include="GameImGui.cpp" />
     <ClCompile Include="GameShared.cpp" />
     <ClCompile Include="Hand.cpp" />
     <ClCompile Include="ImguiWindow.cpp" />
@@ -180,6 +181,7 @@
     <ClInclude Include="Entity.h" />
     <ClInclude Include="external\earcut.hpp" />
     <ClInclude Include="Game.h" />
+    <ClInclude Include="GameImGui.h" />
     <ClInclude Include="GameShared.h" />
     <ClInclude Include="Hand.h" />
     <ClInclude Include="ImguiWindow.h" />

@@ -3,6 +3,7 @@
 #include <string>
 #include  <iostream>
 #include "Socket.h"
+#include "GameImGui.h"
 
 void Game::Start()
 {
@@ -24,13 +25,14 @@ void Game::DrawRealPlayer()
 		enemy->Draw();
 	}
 
-	//Draw Enemy Spawners
-	EnemySpawner::DrawSpawners();
 }
 
 void Game::DrawRealFree()
 {
 	//Draw the game scene, render all the entities and UI elements for free camera mode.
+	
+	//Draw Enemy Spawners
+	EnemySpawner::DrawSpawners();
 }
 
 void Game::DrawEditor()
@@ -51,8 +53,7 @@ void Game::DrawUi()
 
 void Game::UpdateRealPlayer()
 {
-<<<<<<< HEAD
-	//Update the game state, handle input, update entities.
+	//update the game state, handle input, update entities for player-controlled camera mode.
 
 	GameShared::hand.UpdateHand();
 
@@ -69,18 +70,12 @@ void Game::UpdateRealPlayer()
 	{
 		enemy->Update();
 	}
-
-	if (IsKeyPressed(KEY_G)) {
-		GameShared::enemies.push_back(new Dregs(GameShared::enemySpawners[0]->position));
-	}
-=======
-	//update the game state, handle input, update entities for player-controlled camera mode.
+	
 }
 
 void Game::UpdateRealFree()
 {
 	//Update the game state, handle input, update entities for free camera mode.
->>>>>>> origin
 }
 
 void Game::UpdateEditor()
@@ -93,4 +88,6 @@ void Game::UpdateEditor()
 void Game::UpdateImgui()
 {
 	//Update the ImGui interface, handle ImGui events and interactions.
+	GameImGui::UpdateImGui();
+	
 }
