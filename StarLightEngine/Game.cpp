@@ -9,13 +9,23 @@ void Game::Start()
 	//Start the game, initialize all the necessary components and resources.
 
 	GameShared::hand.CreateHand("handGun");
+	GameShared::enemySpawners.push_back(new EnemySpawner(Shared::free.cam.position));
+	
 }
 
 void Game::DrawReal()
 {
 	//Draw the game scene, render all the entities and UI elements.
 	Cable::DrawCable();
+	
+	//Draw all the enemies in the game
+	for (auto& enemy : GameShared::enemies)
+	{
+		enemy->Draw();
+	}
 
+	//Draw Enemy Spawners
+	EnemySpawner::DrawSpawners();
 }
 
 void Game::DrawEditor()
@@ -40,13 +50,23 @@ void Game::UpdateReal()
 
 	GameShared::hand.UpdateHand();
 
-
+	//Cable Puzzels
 	for(auto& cable: GameShared::cables)
 	{
 		//Open the door with ID 103 when the cable is connected between socket_1 and socket_2
 		if(cable.Connected("socket_1", "socket_2") && cable.Connected("socket_3", "socket_4")) cable.OpenDoor(103);
 	}
 
+
+	//Update all the enemies in the game
+	for (auto& enemy : GameShared::enemies)
+	{
+		enemy->Update();
+	}
+
+	if (IsKeyPressed(KEY_G)) {
+		GameShared::enemies.push_back(new Dregs(GameShared::enemySpawners[0]->position));
+	}
 }
 
 void Game::UpdateEditor()

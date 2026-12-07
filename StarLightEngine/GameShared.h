@@ -1,12 +1,15 @@
 #pragma once
 #include "Hand.h"
-#include  "Cable.h"
+#include "Cable.h"
+#include "Dregs.h"
+#include "EnemyManager.h"
 
 namespace GameShared
 {
 	extern Hand hand;
 	extern std::vector<Cable> cables;
-
+	extern std::vector<Enemy*> enemies;
+	extern std::vector<EnemySpawner*> enemySpawners;
 
 
 	//Helpers for the bezier cable drawing code. These are called by Hand::UpdateCableShooting() and Hand::DrawCable().

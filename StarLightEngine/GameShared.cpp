@@ -4,7 +4,8 @@ namespace GameShared
 {
 	Hand hand;
 	std::vector<Cable> cables;
-
+    std::vector<Enemy*> enemies;
+    std::vector<EnemySpawner*> enemySpawners;
 
 
 

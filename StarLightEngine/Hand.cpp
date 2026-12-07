@@ -35,6 +35,7 @@ void Hand::UpdateNailShooting()
 
     for (auto& wall : Shared::walls)
     {
+        if (!wall->isDoor) continue;
         Vector3 bottomLeft = Shared::ToWorld({ wall->startPos.x, (float)(wall->floor * Shared::globalWallHeight), wall->startPos.y });
         Vector3 bottomRight = Shared::ToWorld({ wall->endPos.x, (float)(wall->floor * Shared::globalWallHeight), wall->endPos.y });
         Vector3 topLeft = Shared::ToWorld({ wall->startPos.x, (float)((wall->floor * Shared::globalWallHeight) + Shared::globalWallHeight), wall->startPos.y });
